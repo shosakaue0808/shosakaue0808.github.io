@@ -4,31 +4,142 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sho Sakaue</title>
+  <meta name="description" content="Sho Sakaue - Computer Science and Applied Mathematics student at the University of Utah working on computer vision, NLP, and machine learning." />
+
+  <!--
+    HOW THE TWO LANGUAGES WORK
+    Every text appears twice, side by side:
+      <span class="en">English</span><span class="ja" lang="ja">日本語</span>
+    The switch at the top shows one and hides the other. When you edit one, edit the other too.
+    Link straight to a language with  ?lang=ja  or  ?lang=en
+  -->
+  <script>
+    (function () {
+      var lang = new URLSearchParams(location.search).get("lang");
+      if (lang !== "en" && lang !== "ja") {
+        try { lang = localStorage.getItem("lang"); } catch (e) { lang = null; }
+      }
+      if (lang !== "en" && lang !== "ja") {
+        lang = (navigator.language || "en").toLowerCase().indexOf("ja") === 0 ? "ja" : "en";
+      }
+      document.documentElement.lang = lang;
+    })();
+  </script>
+
   <style>
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f5f5f5;
-      color: #222;
+    /* ----- language switch: hide the language that is not selected ----- */
+    html[lang="en"] .ja,
+    html[lang="ja"] .en {
+      display: none !important;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", "Noto Sans CJK JP", Meiryo, sans-serif;
+      background: #f5f5f5;
+      color: #222;
+      line-height: 1.6;
+    }
+
+    html[lang="ja"] body {
+      line-height: 1.8;
+    }
+
+    a {
+      color: #0b57d0;
+    }
+
+    /* ----- header ----- */
     header {
       background: #111;
       color: white;
-      padding: 80px 20px;
+      padding: 72px 20px;
       text-align: center;
     }
 
     header h1 {
       font-size: 44px;
+      line-height: 1.2;
       margin: 0;
     }
 
     header p {
       font-size: 20px;
-      margin-top: 12px;
+      margin: 12px 0 0;
     }
 
+    /* ----- navigation bar ----- */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      background: white;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .nav-inner {
+      max-width: 850px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      overflow-x: auto;
+      white-space: nowrap;
+      scrollbar-width: none;
+    }
+
+    .nav-links a {
+      color: #222;
+      text-decoration: none;
+      font-size: 15px;
+      padding: 14px 0;
+    }
+
+    .nav-links a:hover {
+      text-decoration: underline;
+    }
+
+    .lang-switch {
+      flex: none;
+      display: flex;
+      border: 1px solid #111;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .lang-switch button {
+      border: 0;
+      background: white;
+      color: #111;
+      font: inherit;
+      font-size: 14px;
+      line-height: 1.4;
+      padding: 7px 12px;
+      cursor: pointer;
+    }
+
+    .lang-switch button[aria-pressed="true"] {
+      background: #111;
+      color: white;
+    }
+
+    .lang-switch button:focus-visible {
+      outline: 3px solid #0b57d0;
+      outline-offset: -3px;
+    }
+
+    /* ----- sections ----- */
     main {
       max-width: 850px;
       margin: 40px auto;
@@ -41,99 +152,87 @@
       margin-bottom: 24px;
       border-radius: 14px;
       box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+      scroll-margin-top: 72px;
     }
 
     h2 {
-      margin-top: 0;
+      margin: 0 0 18px;
+      line-height: 1.3;
     }
 
-        /* ----- css for projects sections ----- */
+    h3 {
+      font-size: 18px;
+      margin: 24px 0 12px;
+    }
+
+    section p {
+      margin: 0 0 12px;
+    }
+
+    section > :last-child,
+    .entry:last-child {
+      margin-bottom: 0;
+    }
+
+    /* ----- one entry: a job, project, award, ... ----- */
+    .entry {
+      margin-bottom: 24px;
+    }
+
+    .entry-title {
+      font-weight: bold;
+      font-size: 16px;
+    }
+
+    .entry-meta {
+      color: #666;
+      font-size: 14px;
+      font-style: italic;
+    }
+
+    html[lang="ja"] .entry-meta {
+      font-style: normal;
+    }
+
+    .entry-description {
+      margin-top: 6px;
+    }
+
+    /* ----- numbered projects ----- */
     .projects {
       counter-reset: project-number;
     }
-    
+
     .project {
-      margin-bottom: 20px;
       counter-increment: project-number;
     }
-    
-    .project-title {
-      font-weight: bold;
-      font-size: 16px;
-      margin-bottom: 8px;
-    }
-    
-    .project-title::before {
+
+    .project .entry-title::before {
       content: counter(project-number) ". ";
     }
-    
-    .project-status {
-      color: #666;
-      font-size: 14px;
-      font-style: italic;
-    }
-    
-    .project-description {
-      margin-top: 8px;
-      line-height: 1.6;
+
+    /* ----- awards list ----- */
+    .awards {
+      list-style: none;
+      margin: 0;
+      padding: 0;
     }
 
-    /* ----- css for certificates section ----- */
-    .certificate {
-      margin-bottom: 20px;
-    }
-    
-    .certificate-title {
-      font-weight: bold;
-      font-size: 16px;
-      margin-bottom: 5px;
-    }
-    
-    .certificate-meta {
-      color: #666;
-      font-size: 14px;
-      font-style: italic;
-    }
-    
-    .certificate-description {
-      margin-top: 8px;
-      line-height: 1.6;
+    .awards li {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 8px 0;
+      border-bottom: 1px solid #eee;
     }
 
-    /* ----css for competition sections----*/
-    .competition {
-      margin-bottom: 20px;
+    .awards li:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
     }
 
-    .competition-title {
-      font-weight: bold;
-      font-size: 16px;
-      margin-bottom: 6px;
-    }
-
-    .competition-date {
-      color: #666;
-      font-size: 14px;
-      font-style: italic;
-      margin-bottom: 8px;
-    }
-    
-    .competition-description {
-      line-height: 1.6;
-    }
-
-    
-    .language {
-      margin-bottom: 16px;
-    }
-  
-    .language-name {
-      font-weight: bold;
-      font-size: 16px;
-      margin-bottom: 4px;
-    }
-  
-    .language-level {
+    .awards .date {
+      flex: none;
       color: #666;
       font-size: 14px;
     }
@@ -143,151 +242,350 @@
       padding: 30px;
       color: #666;
     }
+
+    @media (max-width: 600px) {
+      header {
+        padding: 52px 20px;
+      }
+
+      header h1 {
+        font-size: 36px;
+      }
+
+      main {
+        margin: 24px auto;
+        padding: 0 12px;
+      }
+
+      section {
+        padding: 22px 18px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
   </style>
 </head>
 <body>
   <header>
-    <h1>Sho Sakaue</h1>
-    <p>Welcome to my personal website</p>
+    <h1><span class="en">Sho Sakaue</span><span class="ja" lang="ja">阪上 奨</span></h1>
+    <p><span class="en">Welcome to my personal website</span><span class="ja" lang="ja">個人サイトへようこそ</span></p>
   </header>
 
+  <nav>
+    <div class="nav-inner">
+      <div class="nav-links">
+        <a href="#experience"><span class="en">Experience</span><span class="ja" lang="ja">経験</span></a>
+        <a href="#projects"><span class="en">Projects</span><span class="ja" lang="ja">プロジェクト</span></a>
+        <a href="#awards"><span class="en">Awards</span><span class="ja" lang="ja">発表・受賞</span></a>
+        <a href="#leadership"><span class="en">Leadership</span><span class="ja" lang="ja">課外活動</span></a>
+        <a href="#resume"><span class="en">Resume</span><span class="ja" lang="ja">レジュメ</span></a>
+        <a href="#contact"><span class="en">Contact</span><span class="ja" lang="ja">連絡先</span></a>
+      </div>
+      <div class="lang-switch" role="group" aria-label="Language / 言語">
+        <button type="button" data-lang="en" lang="en">EN</button>
+        <button type="button" data-lang="ja" lang="ja">日本語</button>
+      </div>
+    </div>
+  </nav>
+
   <main>
-    <section>
-      <h2>About Me</h2>
-      <p>
-        Hi, I am Sho Sakaue. This is my personal website.<br>
-        I am currently a junior in University of Utah, majoring in Computer Science and Applied Mathematics.<br>
-      I am interested in Machine Learning especially <b>Computer Vision</b>, <b>Natural Language Processing</b>, and <b>Uncertainty Quantification</b>. <br>
-       
-        I worked in <a href="https://starslabresearch.com/">STARS Lab</a> under Professor Suhas Prameela, built ML model that predicts potential energy of atomic system in atomistic simulation. <br>
-        I am currently working under Professor <a href="https://users.cs.utah.edu/~ziad/">Ziad Al-Halah</a> in Multi-modal Egocentric Vision, especially long video question answering.
-      </p>
+    <!-- ==================== ABOUT ==================== -->
+    <section id="about">
+      <h2><span class="en">About Me</span><span class="ja" lang="ja">自己紹介</span></h2>
+
+      <div class="en">
+        <p>Hi, I am Sho Sakaue. I am a junior at the University of Utah, majoring in Computer Science and Applied Mathematics.</p>
+        <p>I am interested in machine learning, especially <b>Computer Vision</b>, <b>Natural Language Processing</b>, and <b>Uncertainty Quantification</b>.</p>
+        <p>I am currently working under Professor <a href="https://users.cs.utah.edu/~ziad/">Ziad Al-Halah</a> on multi-modal egocentric vision, especially long video question answering. Before that, I worked in the <a href="https://starslabresearch.com/">STARS Lab</a> under Professor Suhas Prameela, where I built a machine learning model that predicts the potential energy of atomic systems for atomistic simulation.</p>
+      </div>
+
+      <div class="ja" lang="ja">
+        <p>阪上 奨（さかうえ しょう）です。ユタ大学の3年生で、コンピューターサイエンスと応用数学を専攻しています。</p>
+        <p>機械学習、特に<b>コンピュータービジョン</b>、<b>自然言語処理</b>、<b>不確実性の定量化</b>に関心があります。</p>
+        <p>現在は<a href="https://users.cs.utah.edu/~ziad/">Ziad Al-Halah</a>教授のもとで、マルチモーダルな一人称視点映像の理解、特に長時間動画の質問応答を研究しています。以前は<a href="https://starslabresearch.com/">STARS Lab</a>のSuhas Prameela教授のもとで、原子シミュレーションに用いる、原子系のポテンシャルエネルギーを予測する機械学習モデルを開発しました。</p>
+      </div>
     </section>
 
-    <section>
-      <h2>Projects</h2>
+    <!-- ==================== EXPERIENCE ==================== -->
+    <section id="experience">
+      <h2><span class="en">Experience</span><span class="ja" lang="ja">経験</span></h2>
+
+      <h3><span class="en">Research</span><span class="ja" lang="ja">研究</span></h3>
+
+      <div class="entry">
+        <div class="entry-title"><span class="en">Computer Vision Research Assistant</span><span class="ja" lang="ja">学部研究員（コンピュータービジョン）</span></div>
+        <div class="entry-meta"><span class="en">University of Utah, Professor Ziad Al-Halah · Oct. 2026 – Present</span><span class="ja" lang="ja">ユタ大学 Ziad Al-Halah教授 · 2026年10月～現在</span></div>
+        <div class="entry-description">
+          <span class="en">Researching episodic memory in egocentric (first-person) video: finding the relevant moments of long recordings from natural-language questions.</span>
+          <span class="ja" lang="ja">一人称視点映像のエピソード記憶を対象に、自然言語の質問から、長時間映像の関連する場面を検索する研究に取り組んでいます。</span>
+        </div>
+      </div>
+
+      <div class="entry">
+        <div class="entry-title"><span class="en">Scientific Machine Learning Research Assistant</span><span class="ja" lang="ja">学部研究員（科学分野の機械学習）</span></div>
+        <div class="entry-meta"><span class="en">STARS Lab, University of Utah, Professor Suhas Prameela · Aug. 2025 – Aug. 2026</span><span class="ja" lang="ja">ユタ大学 STARS Lab Suhas Prameela教授 · 2025年8月～2026年8月</span></div>
+        <div class="entry-description">
+          <span class="en">Developed machine learning interatomic potentials for NiCoCr-based alloys. Generated and pre-processed 1,000+ atomic-structure datasets, and shortened model training by more than 1 day by choosing a better optimization method. Funded by the Undergraduate Research Opportunity Program (UROP).</span>
+          <span class="ja" lang="ja">NiCoCr系合金を対象とした機械学習ポテンシャルを開発しました。1,000件以上の原子構造データセットを生成・前処理し、最適化手法の選定により学習時間を1日以上短縮しました。学部生向け研究助成プログラム（UROP）の助成を受けた研究です。</span>
+        </div>
+      </div>
+
+      <h3><span class="en">Work</span><span class="ja" lang="ja">職歴</span></h3>
+
+      <div class="entry">
+        <div class="entry-title"><span class="en">AI Engineer Intern</span><span class="ja" lang="ja">AIエンジニアインターン</span></div>
+        <div class="entry-meta"><span class="en">Quixotiks · Incoming</span><span class="ja" lang="ja">株式会社Quixotiks · 参画予定</span></div>
+        <div class="entry-description">
+          <span class="en">Joining a healthcare AI startup to develop generative AI solutions that improve operational efficiency in the medical industry.</span>
+          <span class="ja" lang="ja">ヘルスケア領域のAIスタートアップで、医療業界の業務効率化に向けた生成AIソリューションの開発に携わる予定です。</span>
+        </div>
+      </div>
+
+      <div class="entry">
+        <div class="entry-title"><span class="en">Data Scientist Intern</span><span class="ja" lang="ja">データサイエンティストインターン</span></div>
+        <div class="entry-meta"><span class="en">Cacco Inc. · Oct. 2026 – Nov. 2026</span><span class="ja" lang="ja">かっこ株式会社 · 2026年10月～2026年11月</span></div>
+        <div class="entry-description">
+          <span class="en">Analyzed 1,000+ job postings in Python to recommend which skills university students should learn first for entry-level IT roles, by job type and salary range.</span>
+          <span class="ja" lang="ja">Pythonで1,000件以上の求人情報を収集・分析し、新卒IT職を目指す大学生に向けて、職種・年収帯別に学習スキルの優先度を提案しました。</span>
+        </div>
+      </div>
+
+      <div class="entry">
+        <div class="entry-title"><span class="en">Computer Science Teaching Assistant, CS 1400</span><span class="ja" lang="ja">コンピューターサイエンス TA（CS 1400 プログラミング）</span></div>
+        <div class="entry-meta"><span class="en">University of Utah · Aug. 2026 – Present</span><span class="ja" lang="ja">ユタ大学 · 2026年8月～現在</span></div>
+        <div class="entry-description">
+          <span class="en">Teaching Python to 60+ students in a weekly session. Improved average quiz performance by 12% through help hours and practice exercises.</span>
+          <span class="ja" lang="ja">60名以上の学生を対象に、毎週のPythonプログラミング演習を担当しています。学習支援と練習問題を通じて、小テストの平均成績を12%向上させました。</span>
+        </div>
+      </div>
+
+      <div class="entry">
+        <div class="entry-title"><span class="en">Mathematics Tutor and Grader</span><span class="ja" lang="ja">数学チューター・採点者</span></div>
+        <div class="entry-meta"><span class="en">University of Utah · Aug. 2025 – Jul. 2026</span><span class="ja" lang="ja">ユタ大学 · 2025年8月～2026年7月</span></div>
+        <div class="entry-description">
+          <span class="en">Tutored Calculus I–III, Linear Algebra, and Statistics, and graded 1,000+ submissions for 10+ professors.</span>
+          <span class="ja" lang="ja">微分積分学I～III、線形代数、統計学を指導し、10名以上の教授のもとで1,000件以上の答案を採点しました。</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PROJECTS ==================== -->
+    <section id="projects">
+      <h2><span class="en">Projects</span><span class="ja" lang="ja">プロジェクト</span></h2>
       <div class="projects">
-        
-        <div class="project">
-          <div class="project-title"> <a href="https://github.com/shosakaue0808/Retrieval-Augmented-QA-system">Retrieval-Augmented QA system</a></div>
-          <div class="project-description">
-          Built a RAG system for University of Utah information using university websites and Wikipedia. On 48 questions, hybrid retrieval achieved 91.7% hit rate@5, compared with 83.3% for BM25 and 79.2% for dense retrieval. Compared extractive and generative answering and deployed the application on AWS EC2 with FastAPI and a browser interface.
-          </div>
-        </div>
-        
-        <div class="project">
-          <div class="project-title"> NightDrive</div>
-          <div class="project-status">In Progress - Evaluating YOLO26n model on dark condition dataset</div>
-          <div class="project-description">
-            NightDrive is Real-time object detection system that detects road users in dark and blurred driving scenes. 
-            I picked <a href="https://docs.ultralytics.com/models/yolo26"> YOLO26n</a> model because this project requires real time efficient detection, and this model is light while maintaining accuracy.
-            I filtered night condition dataset from <a href="https://bair.berkeley.edu/blog/2018/05/30/bdd/">BDD100k</a> dataset, and now evaluating the baseline model. 
+
+        <div class="entry project">
+          <div class="entry-title"><span class="en">Second-Hand 3D View</span><span class="ja" lang="ja">中古スニーカーの3D状態確認アプリ（Second-Hand 3D View）</span></div>
+          <div class="entry-meta"><span class="en">In Progress - Improving 3D quality and testing on phones</span><span class="ja" lang="ja">開発中：3D品質の改善とスマートフォンでの検証</span></div>
+          <div class="entry-description">
+            <span class="en">A web app that turns a phone video of a used sneaker into an interactive 3D view with a condition rank and product details, so buyers can check its condition. All reconstruction is designed to run in the browser, with no app install, GPU server, or LiDAR. On 4 public sneaker videos, the reference Python pipeline reached 27.7 dB PSNR on held-out photos, compared with 18.4 dB for simply showing the nearest photo.</span>
+            <span class="ja" lang="ja">中古スニーカーを撮影した動画から、3D表示・状態ランク・商品情報を作成し、購入者が状態を確認できるようにするWebアプリです。アプリのインストール、GPUサーバー、LiDARを使わず、3D復元をすべてブラウザ内で行う設計です。公開されているスニーカー動画4本での評価では、検証用に除いた写真に対するPSNRが27.7 dBとなり、最も近い写真を表示するだけの方法（18.4 dB）を上回りました（Python版での測定値）。</span>
           </div>
         </div>
 
-        <div class="project">
-          <div class="project-title"><a href="https://github.com/shosakaue0808/LoRA-QLoRA-studies">LoRA-QLoRA Studies</a></div>
-          <div class="project-description">
-            This project studies parameter-efficient fine-tuning under free-Colab-scale compute. I manually implement LoRA layers in PyTorch, compare them with PEFT-based LoRA/QLoRA, and analyze how rank, target modules, and quantization affect memory, convergence, and validation loss.
+        <div class="entry project">
+          <div class="entry-title"><a href="https://github.com/shosakaue0808/Retrieval-Augmented-QA-system"><span class="en">Retrieval-Augmented QA System</span><span class="ja" lang="ja">RAG質問応答システム</span></a></div>
+          <div class="entry-description">
+            <span class="en">Built a RAG system for University of Utah information using university websites and Wikipedia. On 48 questions, hybrid retrieval achieved 91.7% hit rate@5, compared with 83.3% for BM25 and 79.2% for dense retrieval. Compared extractive and generative answering and deployed the application on AWS EC2 with FastAPI and a browser interface.</span>
+            <span class="ja" lang="ja">大学のWebサイトとWikipediaをもとに、ユタ大学に関する質問に答えるRAGシステムを構築しました。48問での評価では、ハイブリッド検索のHit Rate@5が91.7%となり、BM25の83.3%、Dense Retrievalの79.2%を上回りました。抽出式と生成式の回答方法を比較し、FastAPIとブラウザ画面を備えたアプリケーションとしてAWS EC2にデプロイしました。</span>
           </div>
         </div>
 
-        <div class="project">
-          <div class="project-title"> <a href="https://github.com/shosakaue0808/BayesBench">BayesBench</a></div>
-          <div class="project-status">In Progress - Building Bayesian optimization benchmark framework</div>
-          <div class="project-description">
-          BayesBench is a reproducible benchmark framework for comparing sample-efficient optimization methods, such as Gaussian Process 
-            Bayesian Optimization with Expected Improvement (GP-EI) or Lower Confidence Bound (LCB) under limited budget.<br>
-          I am currently developing the hyperparameter optimization benchmark, starting with a small Random Forest task on a 
-            simple classification dataset and defining the search space, objective function, and evaluation pipeline.
+        <div class="entry project">
+          <div class="entry-title">NightDrive</div>
+          <div class="entry-meta"><span class="en">In Progress - Evaluating YOLO26n model on dark condition dataset</span><span class="ja" lang="ja">開発中：夜間データセットでYOLO26nモデルを評価中</span></div>
+          <div class="entry-description">
+            <span class="en">NightDrive is a real-time object detection system that detects road users in dark and blurred driving scenes. I picked the <a href="https://docs.ultralytics.com/models/yolo26">YOLO26n</a> model because this project requires efficient real-time detection, and this model is light while maintaining accuracy. I filtered night-condition images from the <a href="https://bair.berkeley.edu/blog/2018/05/30/bdd/">BDD100K</a> dataset and am now evaluating the baseline model.</span>
+            <span class="ja" lang="ja">暗い場面やぶれのある走行映像から、歩行者や車両などをリアルタイムに検出する物体検出システムです。効率的なリアルタイム検出が必要なため、軽量で精度も保てる<a href="https://docs.ultralytics.com/models/yolo26">YOLO26n</a>を選びました。<a href="https://bair.berkeley.edu/blog/2018/05/30/bdd/">BDD100K</a>データセットから夜間の画像を抽出し、現在はベースラインモデルを評価しています。</span>
           </div>
         </div>
-        
-        <div class="project">
-          <div class="project-title"> More projects coming soon</div>
-        </div>
-      </div>
-    </section>
 
-    <section>
-      <h2>Certificates</h2>
-    
-      <div class="certificates">
-        <div class="certificate">
-          <div class="certificate-title">
-            <a href="Certificate_LLM.pdf" target="_blank" rel="noopener noreferrer">
-              U Tokyo Large Language Model lecture
-            </a>
+        <div class="entry project">
+          <div class="entry-title"><a href="https://github.com/shosakaue0808/Movie_Recommendation_System"><span class="en">Movie Recommendation System</span><span class="ja" lang="ja">映画推薦システム</span></a></div>
+          <div class="entry-description">
+            <span class="en">Built a top-10 movie recommender on 100,836 MovieLens ratings and compared popularity, content-based, and hybrid models on 566 users. The content-based model covered 15 times as much of the catalog as the popularity baseline (11.6% vs. 0.8%), while the popularity baseline was more accurate (4.6% vs. 0.4% HitRate@10).</span>
+            <span class="ja" lang="ja">MovieLensの評価データ100,836件を使って上位10件の映画を推薦するシステムを構築し、人気順・コンテンツベース・ハイブリッドの各モデルを566ユーザーで比較しました。コンテンツベースは人気順の15倍の範囲の作品を推薦できた一方（カタログカバー率11.6%対0.8%）、精度は人気順が上回りました（HitRate@10で4.6%対0.4%）。</span>
           </div>
-          <div class="certificate-meta">Issuing University of Tokyo Matsuo-Iwasawa Laboratory· September 2026</div>
-          <div class="certificate-description">
-            I learned foundation of Large Language Models, and how to build it for each stage of production.
+        </div>
+
+        <div class="entry project">
+          <div class="entry-title"><a href="https://github.com/shosakaue0808/LoRA-QLoRA-studies">LoRA-QLoRA Studies</a></div>
+          <div class="entry-description">
+            <span class="en">This project studies parameter-efficient fine-tuning under free-Colab-scale compute. I manually implement LoRA layers in PyTorch, compare them with PEFT-based LoRA/QLoRA, and analyze how rank, target modules, and quantization affect memory, convergence, and validation loss.</span>
+            <span class="ja" lang="ja">無料版Colab程度の計算資源で、パラメータ効率の高いファインチューニングを研究するプロジェクトです。PyTorchでLoRA層を自ら実装し、PEFTによるLoRA/QLoRAと比較しながら、ランク・対象モジュール・量子化がメモリ、収束、検証損失に与える影響を分析します。</span>
+          </div>
+        </div>
+
+        <div class="entry project">
+          <div class="entry-title"><a href="https://github.com/shosakaue0808/BayesBench">BayesBench</a></div>
+          <div class="entry-meta"><span class="en">In Progress - Building Bayesian optimization benchmark framework</span><span class="ja" lang="ja">開発中：ベイズ最適化のベンチマークフレームワークを構築中</span></div>
+          <div class="entry-description">
+            <span class="en">BayesBench is a reproducible benchmark framework for comparing sample-efficient optimization methods, such as Gaussian Process Bayesian Optimization with Expected Improvement (GP-EI) or Lower Confidence Bound (LCB), under a limited budget. I am currently developing the hyperparameter optimization benchmark, starting with a small Random Forest task on a simple classification dataset and defining the search space, objective function, and evaluation pipeline.</span>
+            <span class="ja" lang="ja">限られた評価回数のもとで、ガウス過程ベイズ最適化（Expected Improvement、Lower Confidence Bound）などのサンプル効率の高い最適化手法を比較する、再現性のあるベンチマークフレームワークです。現在はハイパーパラメータ最適化のベンチマークを開発しており、簡単な分類データセットでの小規模なRandom Forestから始めて、探索空間・目的関数・評価パイプラインを設計しています。</span>
           </div>
         </div>
       </div>
     </section>
 
-    <section>
-      <h2>Competitions & Hackathons</h2>
-    
-      <div class="competition">
-        <div class="competition-title">MIT iQuHACK — Quantum Computing Hackathon</div>
-        <div class="competition-date">February 2026</div>
-        <div class="competition-description">
-          Participated in the BlueQubit Challenge, where I simulated large 50–60 qubit quantum circuits using Qiskit to identify hidden peak bitstrings and placed <a href="certificate bluequbit.pdf"><b>24th</b></a>. 
-          I optimized circuit simulation performance through gate reordering and canceling, reducing runtime by approximately 30%, and developed statistical candidate-selection heuristics to infer hidden peaks from near-uniform output distributions.
-        </div>
-      </div>
-    
-      <div class="competition">
-        <div class="competition-title">Crimson Hack — University of Utah Hackathon</div>
-        <div class="competition-date">October 2025</div>
-        <div class="competition-description">
-          Built a physics-inspired rocket simulation game where players navigate from one planet to another while avoiding obstacles and debris. 
-          The game includes planet-specific gravity, fuel-limited movement mechanics, and interactive gameplay that allows users to select different solar-system planets and plan trajectories under changing physical conditions.
-        </div>
-      </div>
-    </section>
-    <section>
-       <h2>Resume/履歴書・職務経歴書</h2>
-        <p>You can view resume below.</p>
-        <a href="resume_Sho_Sakaue.pdf" target="_blank">View My resume</a> <br>
-        <a href="Sho_Sakaue_履歴書_職務経歴書.pdf" target="_blank">履歴書と職務経歴書</a>
-      
-    </section>
-    
-    <section>
-       <h2>CV</h2>
-        <p>You can view my Curriculum Vitae below.</p>
-        <a href="CV_Sho_Sakaue_job.pdf" target="_blank">View My CV</a>
-    </section>
-    <section>
-      <h2>Languages</h2>
-    
-      
+    <!-- ==================== PRESENTATIONS & AWARDS ==================== -->
+    <section id="awards">
+      <h2><span class="en">Presentations &amp; Awards</span><span class="ja" lang="ja">発表・受賞</span></h2>
 
-        <div class="language">
-        <div class="language-name">English</div>
-        <div class="language-level">Professional</div>
+      <h3><span class="en">Presentations</span><span class="ja" lang="ja">発表</span></h3>
+
+      <div class="entry">
+        <div class="entry-title"><span class="en">TMS 2027 Annual Meeting &amp; Exhibition</span><span class="ja" lang="ja">TMS 2027 Annual Meeting &amp; Exhibition（国際学会）</span></div>
+        <div class="entry-meta"><span class="en">Accepted for oral presentation · March 2027</span><span class="ja" lang="ja">口頭発表に採択 · 2027年3月</span></div>
+        <div class="entry-description">
+          “Particle shape and interface chemistry control defect relaxation in GRX-810 ODS alloys”
+          <span class="en">(co-author)</span><span class="ja" lang="ja">（共著）</span>
         </div>
-        <div class="language">
-        <div class="language-name">Japanese</div>
-        <div class="language-level">Native</div>
+      </div>
+
+      <div class="entry">
+        <div class="entry-title"><span class="en">Undergraduate Research Symposium</span><span class="ja" lang="ja">Undergraduate Research Symposium（学部生研究発表会）</span></div>
+        <div class="entry-meta"><span class="en">University of Utah · Poster presentation · July 2026</span><span class="ja" lang="ja">ユタ大学 · ポスター発表 · 2026年7月</span></div>
+        <div class="entry-description">
+          “Machine Learning Interatomic Potential for NiCoCr-based alloys”
+          <span class="en">(first author)</span><span class="ja" lang="ja">（筆頭著者）</span>
         </div>
-    
-      
+      </div>
+
+      <h3><span class="en">Awards &amp; Scholarships</span><span class="ja" lang="ja">受賞・奨学金</span></h3>
+      <ul class="awards">
+        <li><span>Frank Stenger Scholarship</span><span class="date"><span class="en">Fall 2026</span><span class="ja" lang="ja">2026年秋</span></span></li>
+        <li><span>Undergraduate Research Opportunity Program (UROP)</span><span class="date"><span class="en">Summer 2026</span><span class="ja" lang="ja">2026年夏</span></span></li>
+        <li><span>ISSS Scholarship</span><span class="date"><span class="en">Spring 2026</span><span class="ja" lang="ja">2026年春</span></span></li>
+        <li><span>Dean's List<span class="ja" lang="ja">（成績優秀者）</span></span><span class="date"><span class="en">Fall 2024 – Summer 2026</span><span class="ja" lang="ja">2024年秋～2026年夏</span></span></li>
+        <li><span>Utah Global Scholarship</span><span class="date"><span class="en">Fall 2024 – Fall 2027</span><span class="ja" lang="ja">2024年秋～2027年秋</span></span></li>
+      </ul>
     </section>
-    
-    <section>
-      <h2>Contact</h2>
-      <p>email: <a href="sho.sakaue0808@gmail.com">sho.sakaue0808@gmail.com</a></p>
-      <p>GitHub: <a href="https://github.com/shosakaue0808">shosakaue0808</a></p>
-      <p>LinkedIn: <a href="https://www.linkedin.com/in/sho-sakaue-74a96231b">here</a></p>
+
+    <!-- ==================== COMPETITIONS ==================== -->
+    <section id="competitions">
+      <h2><span class="en">Competitions &amp; Hackathons</span><span class="ja" lang="ja">コンペティション・ハッカソン</span></h2>
+
+      <div class="entry">
+        <div class="entry-title"><span class="en">MIT iQuHACK — Quantum Computing Hackathon</span><span class="ja" lang="ja">MIT iQuHACK（量子コンピューティングのハッカソン）</span></div>
+        <div class="entry-meta"><span class="en">February 2026</span><span class="ja" lang="ja">2026年2月</span></div>
+        <div class="entry-description">
+          <span class="en">Participated in the BlueQubit Challenge, where I simulated large 50–60 qubit quantum circuits using Qiskit to identify hidden peak bitstrings and placed <a href="certificate%20bluequbit.pdf"><b>24th</b></a>. I optimized circuit simulation performance through gate reordering and canceling, reducing runtime by approximately 30%, and developed statistical candidate-selection heuristics to infer hidden peaks from near-uniform output distributions.</span>
+          <span class="ja" lang="ja">BlueQubit Challengeに参加し、Qiskitで50～60量子ビットの大規模な量子回路をシミュレーションして、隠れたピークのビット列を特定し、<a href="certificate%20bluequbit.pdf"><b>24位</b></a>に入りました。ゲートの並べ替えと打ち消しにより実行時間を約30%短縮し、ほぼ一様な出力分布からピークを推定する統計的な候補選択手法も開発しました。</span>
+        </div>
+      </div>
+
+      <div class="entry">
+        <div class="entry-title"><span class="en">Crimson Hack — University of Utah Hackathon</span><span class="ja" lang="ja">Crimson Hack（ユタ大学のハッカソン）</span></div>
+        <div class="entry-meta"><span class="en">October 2025</span><span class="ja" lang="ja">2025年10月</span></div>
+        <div class="entry-description">
+          <span class="en">Built a physics-inspired rocket simulation game where players navigate from one planet to another while avoiding obstacles and debris. The game includes planet-specific gravity, fuel-limited movement mechanics, and interactive gameplay that allows users to select different solar-system planets and plan trajectories under changing physical conditions.</span>
+          <span class="ja" lang="ja">障害物やデブリを避けながら惑星間を移動する、物理法則を取り入れたロケットシミュレーションゲームを制作しました。惑星ごとの重力と燃料制限のある移動を実装し、太陽系の惑星を選んで、変化する物理条件のもとで軌道を計画できます。</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== LEADERSHIP ==================== -->
+    <section id="leadership">
+      <h2><span class="en">Leadership</span><span class="ja" lang="ja">課外活動・リーダーシップ</span></h2>
+
+      <div class="entry">
+        <div class="entry-title"><span class="en">Vice President, Utah Japanese Community</span><span class="ja" lang="ja">ユタ州日本人会 副部長</span></div>
+        <div class="entry-meta"><span class="en">Vice President since Aug. 2026 · Officer from Aug. 2025</span><span class="ja" lang="ja">2026年8月～現在（2025年8月より役員）</span></div>
+        <div class="entry-description">
+          <span class="en">Gathered 50+ Japanese international students for a campus career event co-hosted with TKF Inc.</span>
+          <span class="ja" lang="ja">株式会社TKFと共同で学内の就職活動イベントを企画・開催し、50名以上の日本人留学生を集めました。</span>
+        </div>
+      </div>
+
+      <div class="entry">
+        <div class="entry-title"><span class="en">Co-organizer, IBM Quantum Qiskit Fall Fest 2026</span><span class="ja" lang="ja">IBM Quantum Qiskit Fall Fest 2026 共同主催者</span></div>
+        <div class="entry-meta"><span class="en">University of Utah · Jul. 2026 – Nov. 2026</span><span class="ja" lang="ja">ユタ大学 · 2026年7月～2026年11月</span></div>
+        <div class="entry-description">
+          <span class="en">Organized a 3-day event, invited 6 quantum-computing researchers as speakers, and delivered a Qiskit 101 lecture with a <a href="https://github.com/shosakaue0808/Qiskit-Fall-Fest-2026-u-of-u">hands-on notebook</a>.</span>
+          <span class="ja" lang="ja">3日間のイベントを運営し、量子コンピューティングの研究者6名を講演者として招待しました。Qiskit 101の講義も担当し、<a href="https://github.com/shosakaue0808/Qiskit-Fall-Fest-2026-u-of-u">演習用ノートブック</a>を作成しました。</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CERTIFICATES ==================== -->
+    <section id="certificates">
+      <h2><span class="en">Certificates</span><span class="ja" lang="ja">修了証</span></h2>
+
+      <div class="entry">
+        <div class="entry-title"><a href="Certificate_LLM.pdf" target="_blank" rel="noopener noreferrer"><span class="en">Large Language Models, University of Tokyo</span><span class="ja" lang="ja">東京大学 大規模言語モデル講座</span></a></div>
+        <div class="entry-meta"><span class="en">Matsuo-Iwasawa Laboratory, University of Tokyo · September 2026</span><span class="ja" lang="ja">東京大学 松尾・岩澤研究室 · 2026年9月修了</span></div>
+        <div class="entry-description">
+          <span class="en">I learned the foundations of large language models and how they are built at each stage of production.</span>
+          <span class="ja" lang="ja">大規模言語モデルの基礎と、開発の各段階における構築方法を学びました。</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== RESUME ==================== -->
+    <section id="resume">
+      <h2><span class="en">Resume &amp; CV</span><span class="ja" lang="ja">レジュメ・CV</span></h2>
+      <p><a href="resume_Sho_Sakaue.pdf" target="_blank" rel="noopener noreferrer"><span class="en">View my resume (PDF)</span><span class="ja" lang="ja">レジュメを見る（英語・PDF）</span></a></p>
+      <p><a href="CV_Sho_Sakaue_job.pdf" target="_blank" rel="noopener noreferrer"><span class="en">View my CV (PDF)</span><span class="ja" lang="ja">CVを見る（英語・PDF）</span></a></p>
+    </section>
+
+    <!-- ==================== LANGUAGES ==================== -->
+    <section id="languages">
+      <h2><span class="en">Languages</span><span class="ja" lang="ja">言語</span></h2>
+      <div class="entry">
+        <div class="entry-title"><span class="en">English</span><span class="ja" lang="ja">英語</span></div>
+        <div class="entry-meta"><span class="en">Professional</span><span class="ja" lang="ja">ビジネスレベル</span></div>
+      </div>
+      <div class="entry">
+        <div class="entry-title"><span class="en">Japanese</span><span class="ja" lang="ja">日本語</span></div>
+        <div class="entry-meta"><span class="en">Native</span><span class="ja" lang="ja">母語</span></div>
+      </div>
+    </section>
+
+    <!-- ==================== CONTACT ==================== -->
+    <section id="contact">
+      <h2><span class="en">Contact</span><span class="ja" lang="ja">連絡先</span></h2>
+      <p><span class="en">Email: </span><span class="ja" lang="ja">メール：</span><a href="mailto:sho.sakaue0808@gmail.com">sho.sakaue0808@gmail.com</a></p>
+      <p><span class="en">GitHub: </span><span class="ja" lang="ja">GitHub：</span><a href="https://github.com/shosakaue0808">shosakaue0808</a></p>
+      <p><span class="en">LinkedIn: </span><span class="ja" lang="ja">LinkedIn：</span><a href="https://www.linkedin.com/in/sho-sakaue-74a96231b">Sho Sakaue</a></p>
     </section>
   </main>
 
   <footer>
     <p>© 2026 Sho Sakaue</p>
   </footer>
+
+  <script>
+    (function () {
+      var buttons = document.querySelectorAll(".lang-switch button");
+
+      function show(lang) {
+        document.documentElement.lang = lang;
+        document.title = lang === "ja" ? "阪上 奨 | Sho Sakaue" : "Sho Sakaue";
+        buttons.forEach(function (b) {
+          b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
+        });
+      }
+
+      buttons.forEach(function (b) {
+        b.addEventListener("click", function () {
+          var lang = b.dataset.lang;
+          show(lang);
+          try { localStorage.setItem("lang", lang); } catch (e) {}
+          // Keep the address in step, so a copied link opens in the same language
+          try {
+            var url = new URL(location.href);
+            url.searchParams.set("lang", lang);
+            history.replaceState(null, "", url);
+          } catch (e) {}
+        });
+      });
+
+      show(document.documentElement.lang);
+    })();
+  </script>
 </body>
 </html>
